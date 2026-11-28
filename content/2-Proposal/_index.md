@@ -1,115 +1,142 @@
 ---
 title: "Proposal"
-date: 2024-01-01
+date: 2026-09-14
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-In this section, you need to summarize the contents of the workshop that you **plan** to conduct.
+# Black Magic: a PC parts store with product recommendations, serverless on AWS
 
-# IoT Weather Platform for Lab Research
-## A Unified AWS Serverless Solution for Real-Time Weather Monitoring
+Team shop-ai: Nguyễn Hiếu An (team lead), Nguyễn Minh Hoàng, Nguyễn Trọng Nhân. FCAJ program, OJT from 14/09/2026.
 
-### 1. Executive Summary
-The IoT Weather Platform is designed for the ITea Lab team in Ho Chi Minh City to enhance weather data collection and analysis. It supports up to 5 weather stations, with potential scalability to 10-15, utilizing Raspberry Pi edge devices with ESP32 sensors to transmit data via MQTT. The platform leverages AWS Serverless services to deliver real-time monitoring, predictive analytics, and cost efficiency, with access restricted to 5 lab members via Amazon Cognito.
+Source code: [github.com/hhieuann/shop-ai](https://github.com/hhieuann/shop-ai)
 
-### 2. Problem Statement
-### What’s the Problem?
-Current weather stations require manual data collection, becoming unmanageable with multiple units. There is no centralized system for real-time data or analytics, and third-party platforms are costly and overly complex.
+---
 
-### The Solution
-The platform uses AWS IoT Core to ingest MQTT data, AWS Lambda and API Gateway for processing, Amazon S3 for storage (including a data lake), and AWS Glue Crawlers and ETL jobs to extract, transform, and load data from the S3 data lake to another S3 bucket for analysis. AWS Amplify with Next.js provides the web interface, and Amazon Cognito ensures secure access. Similar to Thingsboard and CoreIoT, users can register new devices and manage connections, though this platform operates on a smaller scale and is designed for private use. Key features include real-time dashboards, trend analysis, and low operational costs.
+### 1. Summary
 
-### Benefits and Return on Investment
-The solution establishes a foundational resource for lab members to develop a larger IoT platform, serving as a study resource, and provides a data foundation for AI enthusiasts for model training or analysis. It reduces manual reporting for each station via a centralized platform, simplifying management and maintenance, and improves data reliability. Monthly costs are $0.66 USD per the AWS Pricing Calculator, with a 12-month total of $7.92 USD. All IoT equipment costs are covered by the existing weather station setup, eliminating additional development expenses. The break-even period of 6-12 months is achieved through significant time savings from reduced manual work.
+Small PC parts shops have nobody to advise "if you buy this, you also need that", so they lose cross-sell revenue. The team built **Black Magic**, a store whose recommendations learn from the shop's own purchase data, running **fully serverless on AWS**: no servers to look after, close to zero cost with few visitors, and automatic scaling when traffic grows.
 
-### 3. Solution Architecture
-The platform employs a serverless AWS architecture to manage data from 5 Raspberry Pi-based stations, scalable to 15. Data is ingested via AWS IoT Core, stored in an S3 data lake, and processed by AWS Glue Crawlers and ETL jobs to transform and load it into another S3 bucket for analysis. Lambda and API Gateway handle additional processing, while Amplify with Next.js hosts the dashboard, secured by Cognito. The architecture is detailed below:
+The system covers the full shopping flow (browsing, cart, ordering, account, order administration), 3 kinds of recommendations (frequently bought together, for you, best sellers), security from the start, 3 environments dev, staging, prod, and automated deployment. Version `v1.0.0` went to prod on 23/11/2026. The estimated cost for real use is about **$24.86/month**.
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+### 2. Problem
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+- A customer buying a laptop usually needs a mouse and a bag; a graphics card often needs a bigger power supply. Customers do not know, small shops lack staff to advise, so cross-sell orders are lost.
+- Big marketplaces have recommendation engines, small shops do not: running servers and a recommender costs money and needs an operator.
+- Small shops have low, uneven traffic. A server running 24/7 sits idle most of the time but still costs money.
 
-### AWS Services Used
-- **AWS IoT Core**: Ingests MQTT data from 5 stations, scalable to 15.
-- **AWS Lambda**: Processes data and triggers Glue jobs (two functions).
-- **Amazon API Gateway**: Facilitates web app communication.
-- **Amazon S3**: Stores raw data in a data lake and processed outputs (two buckets).
-- **AWS Glue**: Crawlers catalog data, and ETL jobs transform and load it.
-- **AWS Amplify**: Hosts the Next.js web interface.
-- **Amazon Cognito**: Secures access for lab users.
+### 3. Solution
 
-### Component Design
-- **Edge Devices**: Raspberry Pi collects and filters sensor data, sending it to IoT Core.
-- **Data Ingestion**: AWS IoT Core receives MQTT messages from the edge devices.
-- **Data Storage**: Raw data is stored in an S3 data lake; processed data is stored in another S3 bucket.
-- **Data Processing**: AWS Glue Crawlers catalog the data, and ETL jobs transform it for analysis.
-- **Web Interface**: AWS Amplify hosts a Next.js app for real-time dashboards and analytics.
-- **User Management**: Amazon Cognito manages user access, allowing up to 5 active accounts.
+A web store built on pay-per-use AWS services, with recommendations recomputed every night from the shop's own data.
 
-### 4. Technical Implementation
-**Implementation Phases**
-This project has two parts—setting up weather edge stations and building the weather platform—each following 4 phases:
-- Build Theory and Draw Architecture: Research Raspberry Pi setup with ESP32 sensors and design the AWS serverless architecture (1 month pre-internship)
-- Calculate Price and Check Practicality: Use AWS Pricing Calculator to estimate costs and adjust if needed (Month 1).
-- Fix Architecture for Cost or Solution Fit: Tweak the design (e.g., optimize Lambda with Next.js) to stay cost-effective and usable (Month 2).
-- Develop, Test, and Deploy: Code the Raspberry Pi setup, AWS services with CDK/SDK, and Next.js app, then test and release to production (Months 2-3).
+**What users can do:**
+- Customers: browse and search by category, add to cart (even before signing in), order with cash on delivery (COD), view and cancel orders, receive confirmation emails; manage their account (change username, change password, forgot password).
+- Recommendations: "Frequently bought together" on product pages, "For you" based on each customer's history, "Best sellers" when there is not enough data.
+- Admin: view orders by status, move orders to shipping and delivered, cancel orders (stock is restored).
 
-**Technical Requirements**
-- Weather Edge Station: Sensors (temperature, humidity, rainfall, wind speed), a microcontroller (ESP32), and a Raspberry Pi as the edge device. Raspberry Pi runs Raspbian, handles Docker for filtering, and sends 1 MB/day per station via MQTT over Wi-Fi.
-- Weather Platform: Practical knowledge of AWS Amplify (hosting Next.js), Lambda (minimal use due to Next.js), AWS Glue (ETL), S3 (two buckets), IoT Core (gateway and rules), and Cognito (5 users). Use AWS CDK/SDK to code interactions (e.g., IoT Core rules to S3). Next.js reduces Lambda workload for the fullstack web app.
+**Recommender:** following the mentor's feedback (01/10/2026), the team **does not use Amazon Personalize** and builds its own model on Lambda and DynamoDB ([ADR-0016](https://github.com/hhieuann/shop-ai/blob/develop/docs/adr/0016-tu-xay-mo-hinh-goi-y.md)), so every step can be understood and explained. Each night a Python job computes:
+- frequently bought together with association rules (counting items often bought together);
+- for you with item-based collaborative filtering;
+- best sellers as the fallback.
 
-### 5. Timeline & Milestones
-**Project Timeline**
-- Pre-Internship (Month 0): 1 month for planning and old station review.
-- Internship (Months 1-3): 3 months.
-    - Month 1: Study AWS and upgrade hardware.
-    - Month 2: Design and adjust architecture.
-    - Month 3: Implement, test, and launch.
-- Post-Launch: Up to 1 year for research.
+Results are only switched on after passing a quality gate; behaviour data hashes user IDs (HMAC) and expires after 90 days.
 
-### 6. Budget Estimation
-You can find the budget estimation on the [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01).  
-Or you can download the [Budget Estimation File](../attachments/budget_estimation.pdf).
+**Out of scope** (future work): online payment, part compatibility checks, complex inventory, returns, a mobile app, a shopping assistant using Amazon Bedrock.
 
-### Infrastructure Costs
-- AWS Services:
-    - AWS Lambda: $0.00/month (1,000 requests, 512 MB storage).
-    - S3 Standard: $0.15/month (6 GB, 2,100 requests, 1 GB scanned).
-    - Data Transfer: $0.02/month (1 GB inbound, 1 GB outbound).
-    - AWS Amplify: $0.35/month (256 MB, 500 ms requests).
-    - Amazon API Gateway: $0.01/month (2,000 requests).
-    - AWS Glue ETL Jobs: $0.02/month (2 DPUs).
-    - AWS Glue Crawlers: $0.07/month (1 crawler).
-    - MQTT (IoT Core): $0.08/month (5 devices, 45,000 messages).
+### 4. Architecture
 
-Total: $0.7/month, $8.40/12 months
+Everything runs in Singapore (`ap-southeast-1`), except the CloudFront AWS WAF in `us-east-1`.
 
-- Hardware: $265 one-time (Raspberry Pi 5 and sensors).
+![shop-ai AWS architecture: CloudFront, WAF, Cognito, API Gateway, per-module Lambda, DynamoDB, SQS, SNS, SES, EventBridge Scheduler](shop-ai-architecture.png)
 
-### 7. Risk Assessment
-#### Risk Matrix
-- Network Outages: Medium impact, medium probability.
-- Sensor Failures: High impact, low probability.
-- Cost Overruns: Medium impact, low probability.
+The first draft of the diagram was made with AI assistance; the team checked every component, arrow and table read/write permission against the CDK code and corrected it.
 
-#### Mitigation Strategies
-- Network: Local storage on Raspberry Pi with Docker.
-- Sensors: Regular checks and spares.
-- Cost: AWS budget alerts and optimization.
+| Need | AWS service | Why |
+|---|---|---|
+| Single entry point, static web | Amazon CloudFront, Amazon S3 (OAC) | Close to users, caches the product API; only CloudFront can read S3 |
+| Block bad traffic (prod only) | AWS WAF | IP reputation list, rate limits, AWS common rule set |
+| Sign-in, roles | Amazon Cognito | No self-stored passwords; the API checks JWTs |
+| API | Amazon API Gateway (HTTP API) | Cheap, built-in JWT check |
+| Business logic | AWS Lambda (one function per module) | Pay per invocation, scales automatically |
+| Data | Amazon DynamoDB (on-demand, PITR) | Serverless, one table per module, point-in-time recovery |
+| Asynchronous ordering | Amazon SQS (with DLQ), Amazon SNS | Ordering answers fast, processing happens later, failures do not lose orders |
+| Email | Amazon SES | Order confirmation and cancellation emails |
+| Nightly recommendation job | Amazon EventBridge Scheduler, Python Lambda | Runs at 02:00, no server needed |
+| Secrets | AWS Systems Manager Parameter Store | HMAC key for behaviour data |
+| Monitoring | Amazon CloudWatch, AWS X-Ray | Alarms by email, each with a runbook |
+| Infrastructure, deployment | AWS CDK, GitHub Actions (OIDC) | Infrastructure as code; deploys without access keys |
 
-#### Contingency Plans
-- Revert to manual methods if AWS fails.
-- Use CloudFormation for cost-related rollbacks.
+**Three main flows:**
+1. **Browsing:** CloudFront → API Gateway → catalog Lambda, recommendation Lambda (reads precomputed recommendations) and events Lambda (records views and add-to-cart).
+2. **Ordering:** the ordering Lambda checks prices, decrements stock, removes items from the cart and writes the order in **one DynamoDB transaction**, then sends to SQS. A worker confirms the order, sends the SES email and publishes to SNS to record the purchase for recommendations. After 3 failures the message goes to the DLQ.
+3. **Nightly recommendations:** EventBridge Scheduler invokes a Python Lambda that reads the events and products tables, computes the 3 kinds of recommendations and switches to the new version if it passes the gate.
 
-### 8. Expected Outcomes
-#### Technical Improvements: 
-Real-time data and analytics replace manual processes.  
-Scalable to 10-15 stations.
-#### Long-term Value
-1-year data foundation for AI research.  
-Reusable for future projects.
+### 5. Security
+
+- A single entry point through CloudFront; prod has a WAF blocking with the AWS common rule set (checked: queries with `<script>` or `../etc/passwd` get 403).
+- Security headers at CloudFront (CSP, HSTS, X-Frame-Options…); OWASP ZAP scan of dev: 0 FAIL.
+- Least-privilege IAM for every Lambda; cdk-nag checks on every synth.
+- Deploys from GitHub Actions through OIDC, no long-lived access keys.
+- Resetting or changing a password revokes all old sessions (Cognito does not do this by itself).
+- A threat model with 14 entries for accounts plus ordering, events and infrastructure; each entry has a mitigation and a status.
+
+### 6. Plan and progress
+
+Two-week sprints, git-flow (`develop`, `release/*`, `main`); every PR has CI (lint, tests, build, cdk-nag, security scans) and a reviewer.
+
+| Milestone | Date | Content |
+|---|---|---|
+| Kick-off | 14/09–30/09/2026 | Problem, product category, architecture; account, budgets; CDK skeleton, CI/CD |
+| Recommender change | 01/10/2026 | Dropped Amazon Personalize, built our own model (ADR-0016) |
+| `v0.1.0` | 22/10/2026 | Browsing, search, accounts, cart; CloudFront, monitoring, E2E |
+| `v0.2.0` | 05/11/2026 | Asynchronous ordering, SES email, event tracking, nightly recommendations, recommendation blocks on the web |
+| `v1.0.0-rc.1` | 11/11/2026 | Prod WAF, admin order status, new product page, performance measurements, recovery drill |
+| `v1.0.0` | 23/11/2026 | Account page, forgot/change password, admin cancellation; prod WAF blocking |
+| Report submission | about 29/11/2026 | Workshop, blogs, demo video |
+
+**Roles:**
+
+| Member | Main responsibilities |
+|---|---|
+| Nguyễn Hiếu An | Team lead; CDK infrastructure, CI/CD, security, monitoring, cost; recommendation API; release coordination |
+| Nguyễn Minh Hoàng | Web (React), ordering, cart, account, admin, two-factor authentication |
+| Nguyễn Trọng Nhân | Data and the recommendation pipeline, threat model, WAF, recommendation poisoning experiment |
+
+### 7. Cost
+
+AWS Pricing Calculator estimate for a small shop running for real for 1 month (about 1,000 visits/day, 300 orders, 2,000 signed-in users): **$24.86/month** ([estimate](https://calculator.aws/#/estimate?id=0798eb584d82c280a557b96fbf3c8fbe695a6ca0)). Details in chapter 5.2.
+
+| Service | USD/month |
+|---|---|
+| AWS WAF | 10.63 |
+| Amazon CloudFront | 7.32 (actually $0 within the Free Tier, which the Calculator does not subtract) |
+| Amazon CloudWatch | 3.21 |
+| AWS X-Ray | 2.34 |
+| DynamoDB, API Gateway, SES, S3, Cognito, Lambda, SQS, SNS, Scheduler | 1.36 |
+| **Total** | **24.86** |
+
+The real bill for 01–15/11/2026 (all 3 environments) matches the estimate: WAF is almost the whole cost, serverless services are close to $0. The account has 3 budget alerts at $5, $10 and $20.
+
+### 8. Risks and mitigations
+
+| Risk | Level | Mitigation |
+|---|---|---|
+| Unexpected AWS bill | Medium | 3 budget alerts; no NAT, EC2 or RDS; remove unused environments; remove the WAF after submission |
+| Poor recommendations with little data | Medium | Quality gate; best-seller fallback; synthetic data based on personas |
+| Attackers spamming events to push recommendations | Low | WAF rate limits; the experiment showed only 0.3–2% weight shift |
+| Data loss from accidental deletion | Low | PITR; recovery drill done on staging |
+| Email only reaches verified addresses | Low | SES still in sandbox, listed as a known limitation; orders are processed normally |
+| Missing deadlines with a small team | Medium | Many small releases, a checklist for each, cross acceptance testing (testers are not authors) |
+
+### 9. Results
+
+| Metric | Target | Result |
+|---|---|---|
+| Mobile page performance (Lighthouse) | ≥ 90 | 94–99 |
+| Read API p95 (k6, 200 virtual users) | ≤ 300 ms | 108 ms, 0 errors |
+| Ordering p95 | ≤ 800 ms | 269 ms |
+| Data recovery (PITR) | lose at most 5 minutes, recover within 1 hour | met, new table ready in 3–10 minutes |
+| `v1.0.0` acceptance on staging | all cases pass | 8/8 passed |
+
+`v1.0.0` has run on prod since 23/11/2026, with automated deploy and smoke tests green.

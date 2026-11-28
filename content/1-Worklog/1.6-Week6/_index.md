@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 1.6. </b> "
 ---
 
-> In progress. Filled in up to Friday 23/10.
-
 ### Week 6 Objectives:
 
 * Start Sprint 2 (20/10–02/11): the events module, the training-data bucket and the nightly pipeline.
@@ -34,12 +32,14 @@ pre: " <b> 1.6. </b> "
 | Thu | - Write down the C1–C7 results in the release checklist | 22/10 | 22/10 | Issue #218, PR #220 |
 | Thu | - Move the `userId` hash function to a shared place so the recommendation API hashes the user exactly like the events module (no cross-module import) | 22/10 | 22/10 | Issue #222, PR #225 |
 | Thu | - Review the team leader's recommendation API core (PR #224) and agree on the `recs` format: column `productId`, up to 20 rows per anchor, a `BESTSELLER` type with a 30/90/365-day fallback and a `basis` field | 22/10 | 22/10 | PR #213, PR #224 |
-| Fri | - Change the pipeline to that `recs` format and add the bestseller job; record the cross-module table access in ADR-0017 | 22/10 | | `recs` format PR |
+| Fri | - Change the pipeline to that `recs` format and add the bestseller job (30/90/365-day window, at least 5 orders, otherwise newest products); record the cross-module table access in ADR-0017 | 22/10 | 25/10 | Issue #249, PR #250 |
 | Fri | - Create this workshop site from the FCAJ template, deploy it on GitHub Pages, write the worklog in English and Vietnamese | 23/10 | 23/10 | [fcj-workshop](https://github.com/Netanii/fcj-workshop) |
+| Sun | - Record `PURCHASE` events from the `order-confirmed` message: a separate Lambda reads the events queue, one event per item, `eventId = orderId#productId` so a redelivered message is not stored twice, broken messages go to the DLQ | 25/10 | 25/10 | Issue #251, PR #252 |
+| Sun | - Nightly recommendation job reads `products` and `events` and writes `recs`: a new version is scored on the last 30 days against the baseline and is not activated if it is worse; dev and staging mix in synthetic data, "For you" is written only for real users | 25/10 | 25/10 | Issue #268, PR #269 |
 
 ### Week 6 Achievements:
 
 * The events module is merged with its infrastructure: the website can record views and add-to-cart events, and stored events never contain the real user ID.
 * The nightly pipeline core is merged; the recommendation API and the pipeline now share one hash function and one table format.
 * Release v0.1.0 reached production after my acceptance tests on staging; bug #184 that I found was fixed and re-tested.
-* [Complete at the end of the week.]
+* The bestseller job and `PURCHASE` events are merged, so the nightly job has all three inputs: views, add-to-cart and purchases.

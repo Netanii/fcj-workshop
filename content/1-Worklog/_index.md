@@ -22,14 +22,14 @@ Weeks 1–2 were self-study of the AWS foundation labs. From week 3 I worked on 
 
 **Week 6:** [Events module, training-data bucket, nightly pipeline core, release v0.1.0 acceptance tests](1.6-week6/)
 
-**Week 7:** [To be updated](1.7-week7/)
+**Week 7:** [Nightly job on AWS, IDOR and ZAP checks, poisoning experiment, security report draft](1.7-week7/)
 
-**Week 8:** [To be updated](1.8-week8/)
+**Week 8:** [Security acceptance of v0.2.0, final model metrics, AWS WAF for prod](1.8-week8/)
 
-**Week 9:** [To be updated](1.9-week9/)
+**Week 9:** [v1.0.0-rc.1 acceptance, risk C1 decision, WAF check on prod](1.9-week9/)
 
-**Week 10:** [To be updated](1.10-week10/)
+**Week 10:** [Risk L9 (sign out after password reset), workshop chapter 5.5, v1.0.0 acceptance](1.10-week10/)
 
-**Week 11:** [To be updated](1.11-week11/)
+**Week 11:** [Chapter 5.5 screenshots, hand-drawn architecture diagram, v1.0.1 release to prod](1.11-week11/)
 
-**Week 12:** [To be updated](1.12-week12/)
+**Week 12:** [Report submission and issue #571 (in progress)](1.12-week12/)

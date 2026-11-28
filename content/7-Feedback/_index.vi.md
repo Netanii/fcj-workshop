@@ -1,44 +1,49 @@
 ---
-title: "Chia sẻ, đóng góp ý kiến"
-date: 2024-01-01
+title: "Chia sẻ và Phản hồi"
+date: 2026-11-28
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
->Tại đây bạn có thể tự do đóng góp ý kiến cá nhân về những trải nghiệm khi tham gia chương trình First Cloud AI Journey, giúp team FCAJ cải thiện những vấn đề còn thiếu sót dựa trên các hạng mục sau:
 
 ### Đánh giá chung
 
-**1. Môi trường làm việc**  
-Môi trường làm việc rất thân thiện và cởi mở. Các thành viên trong FCAJ luôn sẵn sàng hỗ trợ khi mình gặp khó khăn, kể cả ngoài giờ làm việc. Không gian làm việc gọn gàng, thoải mái, giúp mình tập trung tốt hơn. Tuy nhiên, mình nghĩ có thể bổ sung thêm một số buổi giao lưu hoặc team bonding để mọi người hiểu nhau hơn.
+**1. Môi trường làm việc**
+Chương trình cho nhóm làm việc như một nhóm sản phẩm thật: repo chung có mẫu issue, quy tắc nhánh và commit, pull request phải có người duyệt, và bản phát hành chỉ lên production sau khi nghiệm thu chéo trên staging. Làm việc tại văn phòng AWS ở tòa Bitexco cũng giúp nhóm dễ gặp nhau trực tiếp.
 
-**2. Sự hỗ trợ của mentor / team admin**  
-Mentor hướng dẫn rất chi tiết, giải thích rõ ràng khi mình chưa hiểu và luôn khuyến khích mình đặt câu hỏi. Team admin hỗ trợ các thủ tục, tài liệu và tạo điều kiện để mình làm việc thuận lợi. Mình đánh giá cao việc mentor cho phép mình thử và tự xử lý vấn đề thay vì chỉ đưa đáp án.
+**2. Sự hỗ trợ của mentor / team admin**
+Mentor góp ý giúp dự án đi đúng hướng. Đầu kỳ, mentor gợi ý nhóm tự xây mô hình gợi ý thay vì dùng Amazon Personalize, và đó trở thành phần chính trong công việc của mình. Cuối kỳ, mentor góp ý rõ ràng cho sơ đồ kiến trúc (đánh số luồng kèm danh sách riêng, làm nổi phần gợi ý, nhãn dễ đọc), mình áp dụng khi vẽ lại.
 
-**3. Sự phù hợp giữa công việc và chuyên ngành học**  
-Công việc mình được giao phù hợp với kiến thức mình đã học ở trường, đồng thời mở rộng thêm những mảng mới mà mình chưa từng được tiếp cận. Nhờ vậy, mình vừa củng cố kiến thức nền tảng, vừa học thêm kỹ năng thực tế.
+**3. Sự phù hợp giữa công việc và chuyên ngành học**
+Mình học An toàn thông tin, và phần lớn công việc của mình là bảo mật trong một hệ thống thật: threat model, test IDOR, quét ZAP, AWS WAF, thu hồi phiên sau khi đặt lại mật khẩu, bảo vệ dữ liệu người dùng bằng băm và hết hạn. Mình cũng học thêm những mảng ngoài chuyên ngành như mô hình gợi ý và phát triển serverless.
 
-**4. Cơ hội học hỏi & phát triển kỹ năng**  
-Trong quá trình thực tập, mình học được nhiều kỹ năng mới như sử dụng công cụ quản lý dự án, kỹ năng làm việc nhóm, và cả cách giao tiếp chuyên nghiệp trong môi trường công ty. Mentor cũng chia sẻ nhiều kinh nghiệm thực tế giúp mình định hướng tốt hơn cho sự nghiệp.
+**4. Cơ hội học hỏi và phát triển kỹ năng**
+Mình học AWS bằng cách deploy dịch vụ thật (Lambda, DynamoDB, Cognito, WAF, CloudWatch, CDK) chứ không chỉ đọc lab, và học cách làm việc qua code review và checklist phát hành.
 
-**5. Văn hóa & tinh thần đồng đội**  
-Văn hóa công ty rất tích cực: mọi người tôn trọng lẫn nhau, làm việc nghiêm túc nhưng vẫn vui vẻ. Khi có dự án gấp, mọi người cùng nhau cố gắng, hỗ trợ không phân biệt vị trí. Điều này giúp mình cảm thấy mình là một phần của tập thể, dù chỉ là thực tập sinh.
+**5. Văn hóa và tinh thần đồng đội**
+Các bạn trong nhóm review bài của nhau cẩn thận và giúp nhau khi có người bị kẹt, ví dụ khi dựng tình huống cho các ca nghiệm thu khó hoặc xử lý sự cố phát hành vào buổi tối.
 
-**6. Chính sách / phúc lợi cho thực tập sinh**  
-Công ty có hỗ trợ phụ cấp thực tập và tạo điều kiện về thời gian linh hoạt khi cần thiết. Ngoài ra, việc được tham gia các buổi đào tạo nội bộ là một điểm cộng lớn.
+**6. Chính sách / phúc lợi thực tập**
+Mình không có ý kiến về phần này.
 
+---
 
 ### Một số câu hỏi khác
-- Điều bạn **hài lòng nhất** trong thời gian thực tập?  
-- Điều bạn nghĩ công ty **cần cải thiện** cho các thực tập sinh sau?  
-- Nếu giới thiệu cho bạn bè, bạn có **khuyên họ thực tập ở đây không**? Vì sao?  
 
+- **Điều bạn hài lòng nhất trong thời gian thực tập?**
+  Các sự kiện và buổi talk. Mình được gặp người trong ngành và nghe họ chia sẻ cách xây dựng, vận hành hệ thống trên AWS, điều mà chỉ làm lab thì không có được.
+- **Điều bạn nghĩ chương trình nên cải thiện cho các thực tập sinh sau?**
+  Mình không có điều gì cần thay đổi.
+- **Nếu giới thiệu cho bạn bè, bạn có khuyên họ thực tập ở đây không? Vì sao?**
+  Có, với những bạn muốn học AWS bằng cách làm dự án thật theo nhóm và muốn tham gia các sự kiện trong ngành.
 
-### Đề xuất & mong muốn
-- Bạn có đề xuất gì để cải thiện trải nghiệm trong kỳ thực tập?  
-- Bạn có muốn tiếp tục chương trình này trong tương lai?
-- Góp ý khác (tự do chia sẻ):
+---
+
+### Đề xuất và mong muốn
+
+- **Bạn có đề xuất gì để cải thiện trải nghiệm thực tập?**
+  Mình không có đề xuất thêm.
+- **Bạn có muốn tiếp tục tham gia chương trình này trong tương lai?**
+  Mình muốn tiếp tục theo dõi cộng đồng AWS Study Group và các sự kiện của cộng đồng.
+- **Góp ý khác (chia sẻ tự do):**
+  Cảm ơn các mentor, đội ngũ FCAJ và các bạn trong nhóm đã hỗ trợ mình trong suốt kỳ thực tập.

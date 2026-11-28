@@ -1,47 +1,49 @@
 ---
 title: "Sharing and Feedback"
-date: 2024-01-01
+date: 2026-11-28
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
-
-> Here, you can freely share your personal opinions about your experience participating in the First Cloud AI Journey program. This will help the FCAJ team improve any shortcomings based on the following aspects:
-
 ### Overall Evaluation
 
-**1. Working Environment**  
-The working environment is very friendly and open. FCAJ members are always willing to help whenever I encounter difficulties, even outside working hours. The workspace is tidy and comfortable, helping me focus better. However, I think it would be nice to have more social gatherings or team bonding activities to strengthen relationships.
+**1. Working Environment**
+The program let us work like a real product team: a shared repository with issue templates, branch and commit rules, pull requests that need an approval, and releases that go from staging to production only after cross acceptance tests. Working at the AWS office in the Bitexco tower also made it easy to meet the team in person.
 
-**2. Support from Mentor / Team Admin**  
-The mentor provides very detailed guidance, explains clearly when I don’t understand, and always encourages me to ask questions. The admin team supports administrative tasks, provides necessary documents, and creates favorable conditions for me to work effectively. I especially appreciate that the mentor allows me to try and solve problems myself instead of just giving the answer.
+**2. Support from Mentor / Team Admin**
+The mentors gave feedback that changed the project in a good way. Early on they suggested that we build our own recommendation model instead of using Amazon Personalize, which became the main part of my work. Near the end they gave clear points on the architecture diagram (numbered flows with a separate list, highlighting the recommendation part, readable labels), which I applied when I redrew it.
 
-**3. Relevance of Work to Academic Major**  
-The tasks I was assigned align well with the knowledge I learned at university, while also introducing me to new areas I had never encountered before. This allowed me to both strengthen my foundational knowledge and gain practical skills.
+**3. Relevance of Work to Academic Major**
+My major is Information Security, and a large part of my work was security in a real system: a threat model, IDOR tests, a ZAP scan, AWS WAF, session revocation after a password reset, and protecting user data with hashing and expiry. I also learned new areas outside my major, such as recommendation models and serverless development.
 
-**4. Learning & Skill Development Opportunities**  
-During the internship, I learned many new skills such as using project management tools, teamwork skills, and professional communication in a corporate environment. The mentor also shared valuable real-world experiences that helped me better plan my career path.
+**4. Learning & Skill Development Opportunities**
+I learned AWS by deploying real services (Lambda, DynamoDB, Cognito, WAF, CloudWatch, CDK) instead of only reading labs, and I learned to work through code review and release checklists.
 
-**5. Company Culture & Team Spirit**  
-The company culture is very positive: everyone respects each other, works seriously but still keeps things enjoyable. When there are urgent projects, everyone works together and supports one another regardless of their position. This made me feel like a real part of the team, even as an intern.
+**5. Company Culture & Team Spirit**
+My teammates reviewed each other's work carefully and helped each other when someone was blocked, for example when setting up hard acceptance test cases or fixing release problems late in the evening.
 
-**6. Internship Policies / Benefits**  
-The company provides an internship allowance and offers flexible working hours when needed. In addition, having the opportunity to join internal training sessions is a big plus.
+**6. Internship Policies / Benefits**
+I have no comments on this part.
 
 ---
 
 ### Additional Questions
-- What did you find **most satisfying** during your internship?  
-- What do you think the company **should improve** for future interns?  
-- If recommending to a friend, would you **suggest they intern here**? Why or why not?  
+
+- **What did you find most satisfying during your internship?**
+  The events and talks. They let me meet people from the industry and hear how they build and run systems on AWS, which I could not get from labs alone.
+- **What do you think the company should improve for future interns?**
+  I do not have anything that needs to change.
+- **If recommending to a friend, would you suggest they intern here? Why or why not?**
+  Yes, for friends who want to learn AWS by building a real project in a team and to attend industry events.
 
 ---
 
 ### Suggestions & Expectations
-- Do you have any suggestions to improve the internship experience?  
-- Would you like to continue this program in the future?  
-- Any other comments (free sharing):
+
+- **Do you have any suggestions to improve the internship experience?**
+  No further suggestions.
+- **Would you like to continue this program in the future?**
+  I would like to keep following the AWS Study Group community and its events.
+- **Any other comments (free sharing):**
+  Thank you to the mentors, the FCAJ team and my teammates for the support during the internship.

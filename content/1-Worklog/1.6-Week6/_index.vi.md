@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 1.6. </b> "
 ---
 
-> Đang cập nhật. Đã ghi đến thứ 6 ngày 23/10.
-
 ### Mục tiêu tuần 6:
 
 * Bắt đầu Sprint 2 (20/10–02/11): module events, bucket dữ liệu huấn luyện và pipeline chạy mỗi đêm.
@@ -34,12 +32,14 @@ pre: " <b> 1.6. </b> "
 | 5 | - Ghi kết quả C1–C7 vào checklist phát hành | 22/10 | 22/10 | Issue #218, PR #220 |
 | 5 | - Chuyển hàm băm `userId` ra chỗ dùng chung để API gợi ý băm người dùng giống hệt module events (không import chéo module) | 22/10 | 22/10 | Issue #222, PR #225 |
 | 5 | - Review lõi API gợi ý của trưởng nhóm (PR #224) và chốt định dạng `recs`: cột `productId`, tối đa 20 dòng mỗi anchor, loại `BESTSELLER` nới cửa sổ 30/90/365 ngày và cột `basis` | 22/10 | 22/10 | PR #213, PR #224 |
-| 6 | - Sửa pipeline theo định dạng `recs` mới và thêm job hàng bán chạy; ghi quyền đọc bảng chéo module vào ADR-0017 | 22/10 | | PR định dạng `recs` |
+| 6 | - Sửa pipeline theo định dạng `recs` mới và thêm job hàng bán chạy (cửa sổ 30/90/365 ngày, cần ít nhất 5 đơn, không đủ thì lấy hàng mới nhất); ghi quyền đọc bảng chéo module vào ADR-0017 | 22/10 | 25/10 | Issue #249, PR #250 |
 | 6 | - Tạo trang workshop này từ template FCAJ, đăng lên GitHub Pages, viết worklog bằng tiếng Anh và tiếng Việt | 23/10 | 23/10 | [fcj-workshop](https://github.com/Netanii/fcj-workshop) |
+| CN | - Ghi sự kiện `PURCHASE` từ tin `order-confirmed`: Lambda riêng đọc hàng đợi events, mỗi món một sự kiện, `eventId = orderId#productId` nên tin giao lại không ghi trùng, tin hỏng vào DLQ | 25/10 | 25/10 | Issue #251, PR #252 |
+| CN | - Job gợi ý mỗi đêm đọc `products`, `events` và ghi `recs`: phiên bản mới được chấm trên 30 ngày cuối so với baseline, kém thì không bật; dev, staging trộn dữ liệu giả lập, "Dành cho bạn" chỉ ghi cho người dùng thật | 25/10 | 25/10 | Issue #268, PR #269 |
 
 ### Kết quả đạt được tuần 6:
 
 * Module events đã merge cùng hạ tầng: website ghi được lượt xem và thêm giỏ, và sự kiện lưu lại không bao giờ chứa ID thật của người dùng.
 * Lõi pipeline mỗi đêm đã merge; API gợi ý và pipeline giờ dùng chung một hàm băm và một định dạng bảng.
 * Bản v0.1.0 đã lên production sau khi mình nghiệm thu trên staging; bug #184 mình tìm ra đã được sửa và kiểm tra lại.
-* [Bổ sung vào cuối tuần.]
+* Job hàng bán chạy và sự kiện `PURCHASE` đã merge, nên job mỗi đêm có đủ ba nguồn: lượt xem, thêm giỏ và mua hàng.

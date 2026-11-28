@@ -9,7 +9,7 @@ chapter: false
 
 ### Student Information:
 
-&emsp; **Full Name:** Nguyễn Trọng Nhân (Netanii)
+&emsp; **Full Name:** Nguyễn Trọng Nhân
 
 &emsp; **Email:** ngtrongnhank6@gmail.com
 

@@ -22,14 +22,14 @@ Tuần 1–2 là tự học các lab nền tảng AWS. Từ tuần 3 mình làm 
 
 **Tuần 6:** [Module events, bucket dữ liệu huấn luyện, lõi pipeline mỗi đêm, nghiệm thu bản v0.1.0](1.6-week6/)
 
-**Tuần 7:** [Đang cập nhật](1.7-week7/)
+**Tuần 7:** [Job mỗi đêm trên AWS, kiểm IDOR và ZAP, thí nghiệm đầu độc gợi ý, bản nháp báo cáo bảo mật](1.7-week7/)
 
-**Tuần 8:** [Đang cập nhật](1.8-week8/)
+**Tuần 8:** [Nghiệm thu bảo mật v0.2.0, chỉ số cuối của mô hình, AWS WAF cho prod](1.8-week8/)
 
-**Tuần 9:** [Đang cập nhật](1.9-week9/)
+**Tuần 9:** [Nghiệm thu v1.0.0-rc.1, chốt rủi ro C1, kiểm WAF trên prod](1.9-week9/)
 
-**Tuần 10:** [Đang cập nhật](1.10-week10/)
+**Tuần 10:** [Rủi ro L9 (đăng xuất sau khi đặt lại mật khẩu), chương workshop 5.5, nghiệm thu v1.0.0](1.10-week10/)
 
-**Tuần 11:** [Đang cập nhật](1.11-week11/)
+**Tuần 11:** [Ảnh minh hoạ chương 5.5, vẽ tay sơ đồ kiến trúc, đưa v1.0.1 lên prod](1.11-week11/)
 
-**Tuần 12:** [Đang cập nhật](1.12-week12/)
+**Tuần 12:** [Nộp báo cáo và issue #571 (đang thực hiện)](1.12-week12/)

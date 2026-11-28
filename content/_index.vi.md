@@ -9,7 +9,7 @@ chapter: false
 
 ### Thông tin sinh viên:
 
-&emsp; **Họ và tên:** Nguyễn Trọng Nhân (Netanii)
+&emsp; **Họ và tên:** Nguyễn Trọng Nhân
 
 &emsp; **Email:** ngtrongnhank6@gmail.com
 

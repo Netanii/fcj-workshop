@@ -8,6 +8,8 @@ pre: " <b> 7. </b> "
 
 ### Đánh giá chung
 
+**Mức độ hài lòng:** Hài lòng
+
 **1. Môi trường làm việc**
 Chương trình cho nhóm làm việc như một nhóm sản phẩm thật: repo chung có mẫu issue, quy tắc nhánh và commit, pull request phải có người duyệt, và bản phát hành chỉ lên production sau khi nghiệm thu chéo trên staging. Làm việc tại văn phòng AWS ở tòa Bitexco cũng giúp nhóm dễ gặp nhau trực tiếp.
 

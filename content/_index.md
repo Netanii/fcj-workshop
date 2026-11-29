@@ -13,6 +13,8 @@ chapter: false
 
 &emsp; **Email:** ngtrongnhank6@gmail.com
 
+&emsp; **Phone Number:** 0775598207
+
 &emsp; **University:** FPT University Ho Chi Minh City
 
 &emsp; **Major:** Information Security

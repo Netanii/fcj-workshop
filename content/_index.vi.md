@@ -13,6 +13,8 @@ chapter: false
 
 &emsp; **Email:** ngtrongnhank6@gmail.com
 
+&emsp; **Số điện thoại:** 0775598207
+
 &emsp; **Trường:** Trường Đại học FPT TP.HCM
 
 &emsp; **Ngành:** An toàn thông tin

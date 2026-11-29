@@ -8,6 +8,8 @@ pre: " <b> 7. </b> "
 
 ### Overall Evaluation
 
+**Satisfaction level:** Satisfied
+
 **1. Working Environment**
 The program let us work like a real product team: a shared repository with issue templates, branch and commit rules, pull requests that need an approval, and releases that go from staging to production only after cross acceptance tests. Working at the AWS office in the Bitexco tower also made it easy to meet the team in person.
 

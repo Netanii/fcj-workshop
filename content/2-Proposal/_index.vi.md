@@ -50,7 +50,7 @@ Toàn bộ ở vùng Singapore (`ap-southeast-1`), riêng AWS WAF của CloudFro
 
 ![Sơ đồ kiến trúc AWS của shop-ai: CloudFront, WAF, Cognito, API Gateway, Lambda theo module, DynamoDB, SQS, SNS, SES, EventBridge Scheduler](shop-ai-architecture.png)
 
-Sơ đồ dựng bản đầu với AI hỗ trợ, nhóm đối chiếu từng thành phần, mũi tên và quyền đọc/ghi bảng với code CDK rồi sửa lại.
+Sơ đồ do nhóm tự vẽ trên draw.io (Nhân vẽ, bản 28/11), đối chiếu từng thành phần, mũi tên và quyền đọc/ghi bảng với code CDK. Đây cũng là file `.xml` nhóm đã nộp.
 
 | Nhu cầu | Dịch vụ AWS | Vì sao chọn |
 |---|---|---|

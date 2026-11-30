@@ -50,7 +50,7 @@ Everything runs in Singapore (`ap-southeast-1`), except the CloudFront AWS WAF i
 
 ![shop-ai AWS architecture: CloudFront, WAF, Cognito, API Gateway, per-module Lambda, DynamoDB, SQS, SNS, SES, EventBridge Scheduler](shop-ai-architecture.png)
 
-The first draft of the diagram was made with AI assistance; the team checked every component, arrow and table read/write permission against the CDK code and corrected it.
+The team drew the diagram by hand in draw.io (drawn by Nhân, version of 28/11) and checked every component, arrow and table read/write permission against the CDK code. It is the same `.xml` file the team submitted.
 
 | Need | AWS service | Why |
 |---|---|---|
